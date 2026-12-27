@@ -25,7 +25,7 @@ button,.elistyled-btn{border:0;border-radius:8px;background:#066c62;color:white;
 button:hover{background:#094646}
 .elistyled-btn{background:white;color:black;border:2px solid;padding:4px 10px;cursor:default}
 .elistyled-btn::after{content:" ↗"}
-#preview a:not(.elistyled-btn){color:#075e61;text-decoration:underline}
+#preview a:not(.elistyled-btn):not([style]){color:#075e61;text-decoration:underline}
 section,details{background:white;border:1px solid #d6e2df;border-radius:14px;padding:22px;margin-bottom:16px}
 small{color:#53716f}
 .eli-row{align-items:flex-start;margin:16px 0}
@@ -80,8 +80,8 @@ const templates = {
   <iframe style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
     src="https://www.youtube.com/embed/[VIDEO_ID]" title="[VIDEO TITLE]"
     allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="allowfullscreen"></iframe>
-</div>` + button('Download slides','SLIDES_URL'),
-  'Use only the YouTube video ID. Remove the last paragraph if there are no slides.'],
+</div>`,
+  'Use only the YouTube video ID.'],
   podcast: ['Podcast','headphones','M3 15V12a9 9 0 0 1 18 0v3M3 14h5v7H5a2 2 0 0 1-2-2ZM21 14h-5v7h3a2 2 0 0 0 2-2Z',`
 <audio controls="controls" preload="metadata" style="width: 100%;">
   <source src="[MP3_URL]" type="audio/mpeg">
@@ -99,12 +99,25 @@ const templates = {
     <li>[INSTRUCTION 3]</li>
   </ol>`) + button('Download worksheet','WORKSHEET_URL'),
   'Add or remove steps as needed. Remove the final paragraph for an exercise without a worksheet.'],
-  quiz: ['Quiz','question-circle','M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17v.1',
-    panel('Quiz requirements',`<ul>
-    <li>Number of questions: <strong>[TOTAL]</strong></li>
-    <li>Correct answers required: <strong>[PASS MARK]</strong></li>
-  </ul>`) + '\n<p>[EDUBADGE AND RETAKE INSTRUCTIONS]</p>',
-  'Paste into the quiz description. Check the pass mark and retake conditions separately in Moodle.'],
+  quiz: ['Quiz',null,'M5 22V3h10v4h6l-3 4 3 4H10v-4H5',`<div style="box-sizing: border-box; width: 100%; max-width: 900px; margin: auto; border-radius: 18px; background: linear-gradient(90deg,#0d4f5f,#0f7f8f); color: white; position: relative; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; min-height: 340px; padding: 26px 26px;">
+<div style="display: flex; flex-wrap: wrap; width: 100%; min-height: 340px; align-items: center;">
+<div style="flex: 1 1 230px; min-width: 0; display: flex; align-items: center; justify-content: center;">
+<div style="opacity: 0.16; width: 100%; max-height: 390px; max-width: 95%; pointer-events: none;"><svg style="width: 100%; height: auto; display: block;" viewBox="0 0 600 618" aria-hidden="true">
+          <path d="M 125 121 L 121 131 L 122 152 L 161 303 L 168 337 L 198 452 L 200 466 L 203 475 L 209 481 L 214 483 L 226 481 L 232 475 L 233 462 L 191 301 L 192 290 L 267 290 L 269 292 L 269 335 L 271 346 L 280 359 L 287 364 L 296 367 L 466 367 L 476 363 L 482 357 L 486 347 L 486 340 L 483 331 L 454 280 L 454 270 L 477 228 L 479 227 L 486 210 L 486 202 L 482 193 L 473 185 L 462 182 L 359 183 L 358 138 L 355 125 L 345 112 L 332 106 L 155 105 L 139 108 Z M 300 292 L 302 290 L 334 289 L 344 284 L 351 277 L 357 264 L 359 213 L 446 214 L 446 222 L 420 269 L 420 281 L 446 327 L 445 336 L 302 336 L 300 334 Z M 153 138 L 160 136 L 324 136 L 327 139 L 327 257 L 324 260 L 182 260 L 154 152 Z" fill="white" fill-rule="evenodd"></path>
+        </svg></div>
+</div>
+
+<div style="flex: 1 1 230px; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 50px; padding-top: 30px; padding-bottom: 24px;"> <img class="img-fluid" style="width: 175px; max-width: 100%; height: auto; opacity: 0.95;" src="/pluginfile.php/342/course/section/114/Logo%20EdTechLebs%20Verical%20White.png" alt="EdTechLabs Foundation"> 
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div style="font-size: 30px; font-weight: 900; line-height: 1.15;">End of Module Quiz</div>
+<div style="font-size: 14px; opacity: 0.85; display: inline-flex; align-items: center; justify-content: center; gap: 8px;"><span aria-hidden="true">🕒</span> 3 minutes</div>
+</div>
+<a style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; padding: 14px 18px; border: 2px solid rgba(255,255,255,0.85); border-radius: 8px; color: white; text-decoration: none; font-size: 16px; font-weight: 800; background: rgba(255,255,255,0.03);" href="/mod/quiz/view.php?id=[QUIZ_ID]"><svg style="width: 18px; height: 18px; display: block;" viewBox="0 0 366 379" aria-hidden="true">
+          <path d="M 4 16 L 1 47 L 79 361 L 88 376 L 105 376 L 111 370 L 112 357 L 70 196 L 71 185 L 146 185 L 150 241 L 159 254 L 175 262 L 345 262 L 361 252 L 365 242 L 362 226 L 333 175 L 333 165 L 365 105 L 361 88 L 352 80 L 238 78 L 234 20 L 224 7 L 211 1 L 34 0 L 18 3 Z M 179 187 L 181 185 L 213 184 L 223 179 L 230 172 L 234 166 L 236 159 L 238 108 L 325 109 L 325 117 L 299 164 L 299 176 L 325 222 L 324 231 L 181 231 L 179 229 Z M 32 33 L 39 31 L 203 31 L 206 34 L 206 152 L 203 155 L 61 155 L 33 47 Z" fill="white" fill-rule="evenodd"></path>
+        </svg>Start Quiz</a></div>
+</div>
+</div>`,
+  'Paste in the quiz subsection summary. Replace [QUIZ_ID] with the number after id= in the Moodle quiz link. Edit “3 minutes” if needed. The preview uses a stand-in logo. The HTML references the original Moodle logo, so check it in student view.'],
   reading: ['Reading','book','M4 19V5q0-2 2-2h14v14H6a2 2 0 0 0 0 4h14M9 8h7',button('Open reading','READING_URL'),'Include the author and assigned pages in the introduction.'],
   presentation: ['Presentation','desktop','M2 3h20v14H2ZM12 17v4M7 21h10',button('Download slides','SLIDES_URL'),'Use a link to the slides students can access.'],
   resources: ['Additional resources','link','M9 15l6-6M10 6l2-2a6 6 0 0 1 8 8l-2 2M14 18l-2 2A6 6 0 0 1 4 12l2-2',`
@@ -148,6 +161,10 @@ ${body}`;
   const fragment=preview.content;
   if(fa) fragment.querySelector('i').outerHTML=icon(path);
   fragment.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
+  if(id==='quiz') fragment.querySelector('img').outerHTML=`<svg style="width:175px;height:auto;max-width:100%" viewBox="0 0 175 145" fill="white" role="img" aria-label="EdTechLabs Foundation">
+    <path d="M52 20L122 0l5 18-70 20ZM56 43l71-10 3 19-71 10ZM58 66h72v19H58Z"/>
+    <text x="50%" y="121" text-anchor="middle" font-size="26" font-weight="650">EdTechLabs</text>
+    <text x="50%" y="142" text-anchor="middle" font-size="19">Foundation</text></svg>`;
   const player=fragment.querySelector('iframe, audio');
   if(player) (id==='video'?player.parentElement:player).outerHTML=`<div class="media ${id}">${icon(path)}[${id==='video'?'VIDEO_ID':'MP3_URL'}]</div>`;
   $('#preview').replaceChildren(fragment);
