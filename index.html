@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELI · Moodle templates</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:#102e36;font:16px/1.55 system-ui,sans-serif}
+header{background:#093e40;color:white;padding:32px 5% 38px}
+header div,main{max-width:1100px;margin:auto}
+strong.brand,section>small{font:bold 12px/1.6 system-ui;letter-spacing:1.6px;text-transform:uppercase}
+.brand{color:#8de7cd}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:10px 0 4px}
+header p{margin:0;color:#d0e7e4}
+main{width:90%;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding:32px 0}
+nav a{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;padding:12px;border-radius:9px;font-weight:550}
+nav a:hover,.eli-pill{background:#def4ef;color:#075e61}
+nav a[aria-current]{background:#075e61;color:white}
+svg{width:19px;height:19px;flex:none}
+article{min-width:0}
+.bar,.eli-row,.eli-pill,button{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{justify-content:space-between;margin-bottom:16px}
+h2{margin:0;letter-spacing:-.03em}
+button,.elistyled-btn{border:0;border-radius:8px;background:#066c62;color:white;padding:11px 18px;font:600 15px system-ui;cursor:pointer}
+button:hover{background:#094646}
+.elistyled-btn{background:white;color:black;border:2px solid;padding:4px 10px;cursor:default}
+.elistyled-btn::after{content:" ↗"}
+#preview a:not(.elistyled-btn){color:#075e61;text-decoration:underline}
+section,details{background:white;border:1px solid #d6e2df;border-radius:14px;padding:22px;margin-bottom:16px}
+small{color:#53716f}
+.eli-row{align-items:flex-start;margin:16px 0}
+.eli-row>div{flex:1 1 22rem}
+.eli-pill{display:inline-flex;font-size:14px;font-weight:600;white-space:nowrap;padding:7px 12px;border-radius:30px}
+.media{display:grid;place-items:center;background:#113f45;color:#acf1dd;border-radius:9px;padding:24px}
+.video{aspect-ratio:16/9;background:radial-gradient(circle at 80% 130%,#206866 35%,transparent 35%),linear-gradient(125deg,#092f33,#105455)}
+.media svg{width:40px;height:40px}
+summary{cursor:pointer;font-weight:600}
+textarea{margin-top:16px;width:100%;height:280px;background:#102e36;color:#e3faf4;padding:16px;font:14px/1.55 monospace;border-radius:8px}
+#note,#status{color:#36615e;font-size:15px}
+@media(max-width:750px){main{grid-template-columns:1fr;gap:18px}nav{display:flex;flex-wrap:wrap}nav a{font-size:14px;padding:8px;gap:6px}section{padding:16px}}
+</style>
+<header><div><strong class="brand">ELI &nbsp; / &nbsp; Course authoring</strong>
+<h1>Moodle templates</h1>
+<p>Choose a template, copy its HTML and paste it into Moodle’s HTML source editor. Replace all bracketed fields before saving.</p></div></header>
+<main>
+<nav aria-label="Templates"></nav>
+<article>
+<div class="bar"><h2></h2><button id="copy">Copy HTML</button></div>
+<div role="status" id="status"></div>
+<section><small>Preview</small><div id="preview"></div></section>
+<details><summary>View HTML</summary><textarea readonly aria-label="Template HTML" spellcheck="false"></textarea></details>
+<p id="note"></p>
+</article>
+</main>
+<script>
+const button = (label, field) => `
+<p style="text-align: center; margin: 20px 0;">
+  <a class="elistyled-btn" href="[${field}]" target="_blank" rel="noopener noreferrer">${label}</a>
+</p>`;
+const panel = (title, body) => `
+<div style="background: #f0f9f7; border-left: 4px solid #087f78; border-radius: 8px; padding: 20px; margin: 20px 0;">
+  <p style="margin-top: 0; color: #075e61;"><strong>${title}</strong></p>
+  ${body}
+</div>`;
+const templates = {
+  video: ['Video lecture','play','M6 3L21 12L6 21Z',`
+<div style="position: relative; padding-top: 56.25%; height: 0; overflow: hidden; margin: 20px 0; border-radius: 8px;">
+  <iframe style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+    src="https://www.youtube.com/embed/[VIDEO_ID]" title="[VIDEO TITLE]"
+    allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="allowfullscreen"></iframe>
+</div>` + button('Download slides','SLIDES_URL'),
+  'Use only the YouTube video ID. Remove the last paragraph if there are no slides.'],
+  podcast: ['Podcast','headphones','M3 15V12a9 9 0 0 1 18 0v3M3 14h5v7H5a2 2 0 0 1-2-2ZM21 14h-5v7h3a2 2 0 0 0 2-2Z',`
+<audio controls="controls" preload="metadata" style="width: 100%;">
+  <source src="[MP3_URL]" type="audio/mpeg">
+  <a href="[MP3_URL]">Listen to the podcast</a>
+</audio>` + button('Download transcript','TRANSCRIPT_URL'),
+  'Replace both MP3 fields with the same direct audio URL. Remove the final paragraph if no transcript is available.'],
+  fact: ['Key fact','lightbulb','M9 17C9 13 5 13 5 9a7 7 0 0 1 14 0c0 4-4 4-4 8ZM10 21h4',
+    panel('[MAIN FINDING]','<p style="margin: 0;">[EXPLANATION AND SUPPORTING EVIDENCE]</p>') + `
+<p><small>Source: <a href="[SOURCE_URL]" target="_blank" rel="noopener noreferrer">[SOURCE TITLE]</a></small></p>`,
+  'Link to the original research and include the author and year in the source title.'],
+  exercise: ['Exercise','pencil','M3 21l5-1L21 7l-4-4L4 16ZM14 6l4 4',
+    panel('Your task',`<ol>
+    <li>[INSTRUCTION 1]</li>
+    <li>[INSTRUCTION 2]</li>
+    <li>[INSTRUCTION 3]</li>
+  </ol>`) + button('Download worksheet','WORKSHEET_URL'),
+  'Add or remove steps as needed. Remove the final paragraph for an exercise without a worksheet.'],
+  quiz: ['Quiz','question-circle','M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17v.1',
+    panel('Quiz requirements',`<ul>
+    <li>Number of questions: <strong>[TOTAL]</strong></li>
+    <li>Correct answers required: <strong>[PASS MARK]</strong></li>
+  </ul>`) + '\n<p>[EDUBADGE AND RETAKE INSTRUCTIONS]</p>',
+  'Paste into the quiz description. Check the pass mark and retake conditions separately in Moodle.'],
+  reading: ['Reading','book','M4 19V5q0-2 2-2h14v14H6a2 2 0 0 0 0 4h14M9 8h7',button('Open reading','READING_URL'),'Include the author and assigned pages in the introduction.'],
+  presentation: ['Presentation','desktop','M2 3h20v14H2ZM12 17v4M7 21h10',button('Download slides','SLIDES_URL'),'Use a link to the slides students can access.'],
+  resources: ['Additional resources','link','M9 15l6-6M10 6l2-2a6 6 0 0 1 8 8l-2 2M14 18l-2 2A6 6 0 0 1 4 12l2-2',`
+<ul>
+  <li><a href="[URL_1]" target="_blank" rel="noopener noreferrer">[RESOURCE TITLE 1]</a></li>
+  <li><a href="[URL_2]" target="_blank" rel="noopener noreferrer">[RESOURCE TITLE 2]</a></li>
+</ul>`,'Repeat one list item for each additional resource.']
+};
+const $ = selector => document.querySelector(selector);
+function icon(path) {
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
+}
+for(const [id,[name,,path]] of Object.entries(templates)){
+  $('nav').insertAdjacentHTML('beforeend',`<a href="#${id}">${icon(path)}${name}</a>`);
+}
+function show(){
+  const hash = location.hash.slice(1);
+  const id = Object.hasOwn(templates,hash) ? hash : 'video';
+  const [name,fa,path,body,note] = templates[id];
+  for(const a of document.querySelectorAll('nav a')){
+    if(a.hash==='#'+id) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  $('h2').textContent=name;
+  $('#status').textContent='';
+  $('#note').textContent=note+' Preview icons are illustrative. Moodle uses fa fa-'+fa+' and the ELI theme.';
+  const html = `<div class="eli-row">
+  <div>
+    <p style="margin: 0;">[INTRODUCTION]</p>
+  </div>
+  <span class="eli-row-badge">
+    <span class="eli-pill">
+      <i class="fa fa-${fa}" aria-hidden="true"></i> ${name}
+    </span>
+  </span>
+</div>
+${body}`;
+  $('textarea').value=html;
+  const preview=document.createElement('template');
+  preview.innerHTML=html;
+  const fragment=preview.content;
+  fragment.querySelector('i').outerHTML=icon(path);
+  fragment.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
+  const player=fragment.querySelector('iframe, audio');
+  if(player) (id==='video'?player.parentElement:player).outerHTML=`<div class="media ${id}">${icon(path)}[${id==='video'?'VIDEO_ID':'MP3_URL'}]</div>`;
+  $('#preview').replaceChildren(fragment);
+}
+$('#copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('textarea').value);
+    $('#status').textContent='HTML copied.';
+  }catch{
+    $('details').open=true;
+    $('textarea').select();
+    $('#status').textContent='HTML selected. Press Ctrl+C or ⌘C to copy.';
+  }
+};
+window.addEventListener('hashchange',show);
+show();
+</script>
+</html>
